@@ -1,0 +1,219 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ===== Navigation ===== -->
+    <sys:String x:Key="Nav.Dashboard">Dashboard</sys:String>
+    <sys:String x:Key="Nav.PerformanceMonitor">Performance Monitor</sys:String>
+    <sys:String x:Key="Nav.GraphicsTweaker">Graphics Tweaker</sys:String>
+    <sys:String x:Key="Nav.FpsOptimizer">FPS Optimizer</sys:String>
+    <sys:String x:Key="Nav.CacheManager">Cache Manager</sys:String>
+    <sys:String x:Key="Nav.ConfigManager">Config Manager</sys:String>
+    <sys:String x:Key="Nav.VisualTweaker">Visual Tweaker</sys:String>
+    <sys:String x:Key="Nav.Settings">Settings</sys:String>
+
+    <!-- ===== Window / chrome ===== -->
+    <sys:String x:Key="Window.Minimize">Minimize</sys:String>
+    <sys:String x:Key="Window.Maximize">Maximize</sys:String>
+    <sys:String x:Key="Window.Close">Close</sys:String>
+    <sys:String x:Key="TopBar.Settings">Settings</sys:String>
+    <sys:String x:Key="TopBar.FiveMStatusTip">FiveM run state (process names only, no memory access)</sys:String>
+    <sys:String x:Key="TopBar.VersionTip">Application version</sys:String>
+    <sys:String x:Key="Sidebar.SafeMode">Safe mode</sys:String>
+    <sys:String x:Key="Sidebar.SafeModeShort">No injection</sys:String>
+    <sys:String x:Key="Sidebar.SafeModeDesc">FalcoN Toolkit never accesses game memory, never uses DLL injection, never bypasses anti-cheat systems and never changes anything without your approval.</sys:String>
+
+    <!-- ===== FiveM state ===== -->
+    <sys:String x:Key="FiveM.State.Unknown">FiveM: unknown</sys:String>
+    <sys:String x:Key="FiveM.State.NotInstalled">FiveM not found</sys:String>
+    <sys:String x:Key="FiveM.State.NotRunning">FiveM not running</sys:String>
+    <sys:String x:Key="FiveM.State.Running">FiveM running</sys:String>
+
+    <!-- ===== Status bar ===== -->
+    <sys:String x:Key="Status.Starting">Starting…</sys:String>
+    <sys:String x:Key="Status.Ready">Ready</sys:String>
+    <sys:String x:Key="Status.Scanning">Scanning system…</sys:String>
+    <sys:String x:Key="Status.BackupRunning">Creating backup…</sys:String>
+    <sys:String x:Key="Status.Restoring">Restoring…</sys:String>
+
+    <!-- ===== Notifications ===== -->
+    <sys:String x:Key="Notify.Title">Notifications</sys:String>
+    <sys:String x:Key="Notify.None">No notifications</sys:String>
+    <sys:String x:Key="Notify.ScanCompleted">System scan completed.</sys:String>
+    <sys:String x:Key="Notify.ScanFailed">System scan failed: {0}</sys:String>
+    <sys:String x:Key="Notify.HardwarePartial">Some hardware information could not be read: {0}</sys:String>
+    <sys:String x:Key="Notify.OverrideRejected">The manual {0} path is invalid; the auto-detected path is used instead.</sys:String>
+    <sys:String x:Key="Notify.BackupNothing">No configuration files found to back up.</sys:String>
+    <sys:String x:Key="Notify.BackupCreated">Backup created ({0} files).</sys:String>
+    <sys:String x:Key="Notify.BackupFailed">Backup failed: {0}</sys:String>
+    <sys:String x:Key="Notify.BackupListFailed">Could not list backups: {0}</sys:String>
+    <sys:String x:Key="Notify.RestoreCompleted">Restore completed ({0} files). A safety backup was created first: {1}</sys:String>
+    <sys:String x:Key="Notify.RestoreFailed">Restore failed: {0}</sys:String>
+    <sys:String x:Key="Notify.FolderNotFound">Folder not found: {0}</sys:String>
+    <sys:String x:Key="Notify.CacheFailed">Cache analysis failed: {0}</sys:String>
+    <sys:String x:Key="Notify.SettingsSaved">Settings saved.</sys:String>
+    <sys:String x:Key="Notify.SettingsSaveFailed">Saving settings failed: {0}</sys:String>
+    <sys:String x:Key="Notify.InvalidFiveMPath">Invalid FiveM folder: FiveM.exe or FiveM.app not found.</sys:String>
+    <sys:String x:Key="Notify.InvalidGtaPath">Invalid GTA V folder: GTA5.exe or PlayGTAV.exe not found.</sys:String>
+
+    <!-- ===== Common ===== -->
+    <sys:String x:Key="Common.Cancel">Cancel</sys:String>
+    <sys:String x:Key="Common.Save">Save</sys:String>
+    <sys:String x:Key="Common.Revert">Revert</sys:String>
+    <sys:String x:Key="Common.Browse">Browse</sys:String>
+    <sys:String x:Key="Common.Refresh">Refresh</sys:String>
+    <sys:String x:Key="Common.OpenFolder">Open folder</sys:String>
+    <sys:String x:Key="Common.ClearAll">Clear all</sys:String>
+    <sys:String x:Key="Common.Path">Path</sys:String>
+    <sys:String x:Key="Common.Source">Source</sys:String>
+    <sys:String x:Key="Common.Installed">Installed</sys:String>
+    <sys:String x:Key="Common.NotFound">Not found</sys:String>
+    <sys:String x:Key="Common.NotAvailable">Not available</sys:String>
+    <sys:String x:Key="Common.NotScanned">Not scanned yet</sys:String>
+    <sys:String x:Key="Common.UnderDevelopment">UNDER DEVELOPMENT</sys:String>
+    <sys:String x:Key="Common.Planned">PLANNED FEATURES</sys:String>
+
+    <sys:String x:Key="UnderDev.Title">This module is under development</sys:String>
+    <sys:String x:Key="UnderDev.Text">These features arrive in upcoming development phases. Until then this page does not change anything on your system or in your game files.</sys:String>
+    <sys:String x:Key="Safety.Title">Safety principles</sys:String>
+    <sys:String x:Key="Safety.Text">Every future change is preceded by an automatic backup, changes only apply after your explicit approval, and they can be restored at any time. The app never accesses the memory of the running game.</sys:String>
+
+    <!-- ===== Detection sources ===== -->
+    <sys:String x:Key="Source.NotFound">—</sys:String>
+    <sys:String x:Key="Source.ManualOverride">Manual setting</sys:String>
+    <sys:String x:Key="Source.DefaultLocation">Default location</sys:String>
+    <sys:String x:Key="Source.Registry">Windows registry</sys:String>
+    <sys:String x:Key="Source.CitizenFxIni">FiveM configuration (CitizenFX.ini)</sys:String>
+    <sys:String x:Key="Source.Steam">Steam</sys:String>
+    <sys:String x:Key="Source.EpicGames">Epic Games</sys:String>
+    <sys:String x:Key="Source.RockstarLauncher">Rockstar Games Launcher</sys:String>
+    <sys:String x:Key="Source.RunningProcess">Running FiveM process</sys:String>
+
+    <!-- ===== Profiles ===== -->
+    <sys:String x:Key="Profile.None">None (default)</sys:String>
+    <sys:String x:Key="Profile.Balanced">Balanced</sys:String>
+    <sys:String x:Key="Profile.Performance">Performance</sys:String>
+    <sys:String x:Key="Profile.Quality">Quality</sys:String>
+
+    <!-- ===== Dashboard ===== -->
+    <sys:String x:Key="Dashboard.Subtitle">Overview of your PC and installed games — real data read from this machine.</sys:String>
+    <sys:String x:Key="Dashboard.LastScan">Last scan: {0}</sys:String>
+    <sys:String x:Key="Dashboard.Games">GAMES</sys:String>
+    <sys:String x:Key="Dashboard.System">SYSTEM</sys:String>
+    <sys:String x:Key="Dashboard.QuickActions">QUICK ACTIONS</sys:String>
+    <sys:String x:Key="Dashboard.FiveMDesc">CitizenFX multiplayer client</sys:String>
+    <sys:String x:Key="Dashboard.GtaDesc">Base game</sys:String>
+    <sys:String x:Key="Dashboard.Cpu">Processor</sys:String>
+    <sys:String x:Key="Dashboard.Gpu">Graphics card</sys:String>
+    <sys:String x:Key="Dashboard.Ram">Memory (RAM)</sys:String>
+    <sys:String x:Key="Dashboard.RamDetails">Installed physical memory</sys:String>
+    <sys:String x:Key="Dashboard.Windows">Operating system</sys:String>
+    <sys:String x:Key="Dashboard.Profile">Optimization profile</sys:String>
+    <sys:String x:Key="Dashboard.ProfileDetails">Nothing changes without your approval</sys:String>
+    <sys:String x:Key="Dashboard.CpuDetails">{0} cores · {1} threads · {2} MHz</sys:String>
+    <sys:String x:Key="Dashboard.Vram">VRAM: {0}</sys:String>
+    <sys:String x:Key="Dashboard.Driver">Driver: {0}</sys:String>
+    <sys:String x:Key="Dashboard.OsDetails">Version {0} · Build {1} · {2}</sys:String>
+
+    <sys:String x:Key="Action.Scan">Scan system</sys:String>
+    <sys:String x:Key="Action.Scan.Desc">Re-read hardware and paths</sys:String>
+    <sys:String x:Key="Action.OpenFiveM">FiveM folder</sys:String>
+    <sys:String x:Key="Action.OpenGta">GTA V folder</sys:String>
+    <sys:String x:Key="Action.OpenFolder.Desc">Open in File Explorer</sys:String>
+    <sys:String x:Key="Action.Backup">Create backup</sys:String>
+    <sys:String x:Key="Action.Backup.Desc">Back up configuration files</sys:String>
+
+    <!-- ===== Performance Monitor ===== -->
+    <sys:String x:Key="Perf.Subtitle">Real-time system load, based on documented Windows APIs.</sys:String>
+    <sys:String x:Key="Perf.Live">LIVE DATA</sys:String>
+    <sys:String x:Key="Perf.Cpu">CPU usage</sys:String>
+    <sys:String x:Key="Perf.Ram">Memory usage</sys:String>
+    <sys:String x:Key="Perf.RamDetails">{0} / {1}</sys:String>
+    <sys:String x:Key="Perf.FiveMProcess">FiveM process</sys:String>
+    <sys:String x:Key="Perf.Note">Process names only: the app never accesses game memory.</sys:String>
+    <sys:String x:Key="Perf.Feature1">FPS and frametime capture from a non-invasive source (ETW / PresentMon)</sys:String>
+    <sys:String x:Key="Perf.Feature2">GPU load, temperature and VRAM usage</sys:String>
+    <sys:String x:Key="Perf.Feature3">History charts, session summary and export</sys:String>
+
+    <!-- ===== Graphics Tweaker ===== -->
+    <sys:String x:Key="Graphics.Subtitle">Review and tune GTA V / FiveM graphics settings.</sys:String>
+    <sys:String x:Key="Graphics.Feature1">Read settings.xml and present it clearly</sys:String>
+    <sys:String x:Key="Graphics.Feature2">Quality recommendations matched to your hardware</sys:String>
+    <sys:String x:Key="Graphics.Feature3">Preview changes before saving</sys:String>
+    <sys:String x:Key="Graphics.Feature4">Automatic backup and one-click restore</sys:String>
+
+    <!-- ===== FPS Optimizer ===== -->
+    <sys:String x:Key="Fps.Subtitle">FPS-focused recommendations based on detected hardware.</sys:String>
+    <sys:String x:Key="Fps.Feature1">Hardware-based optimization profiles (Balanced / Performance / Quality)</sys:String>
+    <sys:String x:Key="Fps.Feature2">Windows Game Mode and power plan checks (recommendations only)</sys:String>
+    <sys:String x:Key="Fps.Feature3">Profiles applied only after your approval</sys:String>
+    <sys:String x:Key="Fps.Feature4">Before/after comparison and restore</sys:String>
+
+    <!-- ===== Cache Manager ===== -->
+    <sys:String x:Key="Cache.Subtitle">Analysis of FiveM cache and log folders.</sys:String>
+    <sys:String x:Key="Cache.ReadOnly">This view is read-only — it never deletes anything.</sys:String>
+    <sys:String x:Key="Cache.Locations">Cache locations</sys:String>
+    <sys:String x:Key="Cache.Analyze">Analyze</sys:String>
+    <sys:String x:Key="Cache.Total">Total: {0}</sys:String>
+    <sys:String x:Key="Cache.Missing">Does not exist</sys:String>
+    <sys:String x:Key="Cache.NoFiveM">FiveM was not found, so the cache cannot be analyzed. Set the path in Settings.</sys:String>
+    <sys:String x:Key="Cache.Loc.Cache">Game cache</sys:String>
+    <sys:String x:Key="Cache.Loc.ServerCache">Server cache</sys:String>
+    <sys:String x:Key="Cache.Loc.ServerCachePriv">Private server cache</sys:String>
+    <sys:String x:Key="Cache.Loc.NuiStorage">NUI storage</sys:String>
+    <sys:String x:Key="Cache.Loc.Crashes">Crash reports</sys:String>
+    <sys:String x:Key="Cache.Loc.Logs">FiveM logs</sys:String>
+    <sys:String x:Key="Cache.Feature1">Safe deletion of selected cache folders with confirmation</sys:String>
+    <sys:String x:Key="Cache.Feature2">Size limit warnings</sys:String>
+    <sys:String x:Key="Cache.Feature3">Pre-cleanup summary (what gets removed, how much space is freed)</sys:String>
+
+    <!-- ===== Config Manager ===== -->
+    <sys:String x:Key="Config.Subtitle">Configuration files, backups and restore.</sys:String>
+    <sys:String x:Key="Config.Backups">Backups</sys:String>
+    <sys:String x:Key="Config.CreateBackup">New backup</sys:String>
+    <sys:String x:Key="Config.Restore">Restore</sys:String>
+    <sys:String x:Key="Config.NoBackups">No backups yet.</sys:String>
+    <sys:String x:Key="Config.FilesCount">{0} files</sys:String>
+    <sys:String x:Key="Config.RestoreNote">Before every restore, an automatic backup of the current files is created.</sys:String>
+    <sys:String x:Key="Config.RestoreConfirmTitle">Confirm restore</sys:String>
+    <sys:String x:Key="Config.RestoreConfirmMessage">The {1} file(s) of the backup from {0} will overwrite the current files. A backup of the current state is created automatically first. Continue?</sys:String>
+    <sys:String x:Key="Config.Files">Detected configuration files</sys:String>
+    <sys:String x:Key="Config.FilesDesc">These files are included in backups.</sys:String>
+    <sys:String x:Key="Config.NoFiles">No configuration files found.</sys:String>
+    <sys:String x:Key="Config.Feature1">Edit configuration files with structural validation</sys:String>
+    <sys:String x:Key="Config.Feature2">Compare backups (diff view)</sys:String>
+    <sys:String x:Key="Config.Feature3">Import and export profiles</sys:String>
+    <sys:String x:Key="Backup.Kind.Manual">Manual</sys:String>
+    <sys:String x:Key="Backup.Kind.PreRestore">Pre-restore</sys:String>
+
+    <!-- ===== Visual Tweaker ===== -->
+    <sys:String x:Key="Visual.Subtitle">Manage visual settings and presets.</sys:String>
+    <sys:String x:Key="Visual.Feature1">Overview of installed visual mods and presets</sys:String>
+    <sys:String x:Key="Visual.Feature2">Switch presets with automatic backup</sys:String>
+    <sys:String x:Key="Visual.Feature3">Compatibility warnings (server rules)</sys:String>
+    <sys:String x:Key="Visual.Feature4">Before/after image comparison</sys:String>
+
+    <!-- ===== Settings ===== -->
+    <sys:String x:Key="Settings.Subtitle">Application settings. Changes apply only after saving.</sys:String>
+    <sys:String x:Key="Settings.Unsaved">Unsaved changes</sys:String>
+    <sys:String x:Key="Settings.Language">Language</sys:String>
+    <sys:String x:Key="Settings.LanguageDesc">User interface language.</sys:String>
+    <sys:String x:Key="Settings.Paths">Game paths</sys:String>
+    <sys:String x:Key="Settings.PathsDesc">Leave empty to use auto-detection. A manual path can only be saved if the folder is valid.</sys:String>
+    <sys:String x:Key="Settings.FiveMPath">FiveM installation folder (FiveM.exe / FiveM.app)</sys:String>
+    <sys:String x:Key="Settings.GtaPath">GTA V installation folder (GTA5.exe)</sys:String>
+    <sys:String x:Key="Settings.UseAutoDetect">Clear manual path (use auto-detection)</sys:String>
+    <sys:String x:Key="Settings.Detected">Currently used: {0} ({1})</sys:String>
+    <sys:String x:Key="Settings.NotDetected">Not found automatically.</sys:String>
+    <sys:String x:Key="Settings.ScanOnStartup">Scan system on startup</sys:String>
+    <sys:String x:Key="Settings.ScanOnStartupDesc">Detect hardware and game paths when the app starts.</sys:String>
+    <sys:String x:Key="Settings.Data">Data and logs</sys:String>
+    <sys:String x:Key="Settings.DataDesc">Settings, backups and logs are stored only in your own user profile.</sys:String>
+    <sys:String x:Key="Settings.LogFolder">Logs</sys:String>
+    <sys:String x:Key="Settings.DataFolder">Settings and backups</sys:String>
+    <sys:String x:Key="Settings.About">About</sys:String>
+    <sys:String x:Key="Settings.AboutText">FalcoN Toolkit {0} — FiveM client toolkit. It never modifies game memory, never uses DLL injection, never bypasses anti-cheat systems and does not require administrator rights.</sys:String>
+
+    <sys:String x:Key="Dialog.SelectFiveMFolder">Select the FiveM installation folder</sys:String>
+    <sys:String x:Key="Dialog.SelectGtaFolder">Select the GTA V installation folder</sys:String>
+</ResourceDictionary>

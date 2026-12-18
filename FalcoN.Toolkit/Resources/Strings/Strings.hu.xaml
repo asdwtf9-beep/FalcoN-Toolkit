@@ -1,0 +1,219 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ===== Navigáció ===== -->
+    <sys:String x:Key="Nav.Dashboard">Dashboard</sys:String>
+    <sys:String x:Key="Nav.PerformanceMonitor">Teljesítményfigyelő</sys:String>
+    <sys:String x:Key="Nav.GraphicsTweaker">Grafikai hangoló</sys:String>
+    <sys:String x:Key="Nav.FpsOptimizer">FPS optimalizáló</sys:String>
+    <sys:String x:Key="Nav.CacheManager">Gyorsítótár-kezelő</sys:String>
+    <sys:String x:Key="Nav.ConfigManager">Konfiguráció-kezelő</sys:String>
+    <sys:String x:Key="Nav.VisualTweaker">Vizuális hangoló</sys:String>
+    <sys:String x:Key="Nav.Settings">Beállítások</sys:String>
+
+    <!-- ===== Ablak / keret ===== -->
+    <sys:String x:Key="Window.Minimize">Kis méret</sys:String>
+    <sys:String x:Key="Window.Maximize">Teljes méret</sys:String>
+    <sys:String x:Key="Window.Close">Bezárás</sys:String>
+    <sys:String x:Key="TopBar.Settings">Beállítások</sys:String>
+    <sys:String x:Key="TopBar.FiveMStatusTip">A FiveM futási állapota (csak a folyamatnevek alapján, memória-hozzáférés nélkül)</sys:String>
+    <sys:String x:Key="TopBar.VersionTip">Alkalmazás verzió</sys:String>
+    <sys:String x:Key="Sidebar.SafeMode">Biztonságos mód</sys:String>
+    <sys:String x:Key="Sidebar.SafeModeShort">Nincs injektálás</sys:String>
+    <sys:String x:Key="Sidebar.SafeModeDesc">A FalcoN Toolkit nem fér hozzá a játék memóriájához, nem használ DLL injectiont, nem kerüli meg az anti-cheat rendszereket, és semmit nem módosít jóváhagyás nélkül.</sys:String>
+
+    <!-- ===== FiveM állapot ===== -->
+    <sys:String x:Key="FiveM.State.Unknown">FiveM: ismeretlen</sys:String>
+    <sys:String x:Key="FiveM.State.NotInstalled">FiveM nem található</sys:String>
+    <sys:String x:Key="FiveM.State.NotRunning">FiveM nem fut</sys:String>
+    <sys:String x:Key="FiveM.State.Running">FiveM fut</sys:String>
+
+    <!-- ===== Állapotsor ===== -->
+    <sys:String x:Key="Status.Starting">Indítás…</sys:String>
+    <sys:String x:Key="Status.Ready">Kész</sys:String>
+    <sys:String x:Key="Status.Scanning">Rendszer felmérése…</sys:String>
+    <sys:String x:Key="Status.BackupRunning">Biztonsági mentés készül…</sys:String>
+    <sys:String x:Key="Status.Restoring">Visszaállítás folyamatban…</sys:String>
+
+    <!-- ===== Értesítések ===== -->
+    <sys:String x:Key="Notify.Title">Értesítések</sys:String>
+    <sys:String x:Key="Notify.None">Nincsenek értesítések</sys:String>
+    <sys:String x:Key="Notify.ScanCompleted">Rendszerfelmérés kész.</sys:String>
+    <sys:String x:Key="Notify.ScanFailed">A rendszerfelmérés sikertelen: {0}</sys:String>
+    <sys:String x:Key="Notify.HardwarePartial">Néhány hardveradat nem olvasható ki: {0}</sys:String>
+    <sys:String x:Key="Notify.OverrideRejected">A kézzel megadott {0} útvonal érvénytelen, az automatikus felismerés eredménye érvényes.</sys:String>
+    <sys:String x:Key="Notify.BackupNothing">Nem található menthető konfigurációs fájl.</sys:String>
+    <sys:String x:Key="Notify.BackupCreated">Biztonsági mentés elkészült ({0} fájl).</sys:String>
+    <sys:String x:Key="Notify.BackupFailed">A biztonsági mentés sikertelen: {0}</sys:String>
+    <sys:String x:Key="Notify.BackupListFailed">A mentések listázása sikertelen: {0}</sys:String>
+    <sys:String x:Key="Notify.RestoreCompleted">Visszaállítás kész ({0} fájl). Előtte automatikus mentés készült: {1}</sys:String>
+    <sys:String x:Key="Notify.RestoreFailed">A visszaállítás sikertelen: {0}</sys:String>
+    <sys:String x:Key="Notify.FolderNotFound">A mappa nem található: {0}</sys:String>
+    <sys:String x:Key="Notify.CacheFailed">A gyorsítótár elemzése sikertelen: {0}</sys:String>
+    <sys:String x:Key="Notify.SettingsSaved">Beállítások mentve.</sys:String>
+    <sys:String x:Key="Notify.SettingsSaveFailed">A beállítások mentése sikertelen: {0}</sys:String>
+    <sys:String x:Key="Notify.InvalidFiveMPath">Érvénytelen FiveM mappa: nem található benne FiveM.exe vagy FiveM.app.</sys:String>
+    <sys:String x:Key="Notify.InvalidGtaPath">Érvénytelen GTA V mappa: nem található benne GTA5.exe vagy PlayGTAV.exe.</sys:String>
+
+    <!-- ===== Általános ===== -->
+    <sys:String x:Key="Common.Cancel">Mégse</sys:String>
+    <sys:String x:Key="Common.Save">Mentés</sys:String>
+    <sys:String x:Key="Common.Revert">Visszavonás</sys:String>
+    <sys:String x:Key="Common.Browse">Tallózás</sys:String>
+    <sys:String x:Key="Common.Refresh">Frissítés</sys:String>
+    <sys:String x:Key="Common.OpenFolder">Mappa megnyitása</sys:String>
+    <sys:String x:Key="Common.ClearAll">Összes törlése</sys:String>
+    <sys:String x:Key="Common.Path">Útvonal</sys:String>
+    <sys:String x:Key="Common.Source">Forrás</sys:String>
+    <sys:String x:Key="Common.Installed">Telepítve</sys:String>
+    <sys:String x:Key="Common.NotFound">Nem található</sys:String>
+    <sys:String x:Key="Common.NotAvailable">Nem elérhető</sys:String>
+    <sys:String x:Key="Common.NotScanned">Még nincs felmérve</sys:String>
+    <sys:String x:Key="Common.UnderDevelopment">FEJLESZTÉS ALATT</sys:String>
+    <sys:String x:Key="Common.Planned">TERVEZETT FUNKCIÓK</sys:String>
+
+    <sys:String x:Key="UnderDev.Title">Ez a modul fejlesztés alatt áll</sys:String>
+    <sys:String x:Key="UnderDev.Text">A funkciók a következő fejlesztési fázisokban érkeznek. Addig ez az oldal semmit nem módosít a rendszeren vagy a játékfájlokon.</sys:String>
+    <sys:String x:Key="Safety.Title">Biztonsági alapelvek</sys:String>
+    <sys:String x:Key="Safety.Text">Minden későbbi módosítás előtt automatikus biztonsági mentés készül, a változások csak kifejezett jóváhagyás után lépnek életbe, és bármikor visszaállíthatók. A program nem fér hozzá a futó játék memóriájához.</sys:String>
+
+    <!-- ===== Felismerési források ===== -->
+    <sys:String x:Key="Source.NotFound">—</sys:String>
+    <sys:String x:Key="Source.ManualOverride">Kézi beállítás</sys:String>
+    <sys:String x:Key="Source.DefaultLocation">Alapértelmezett hely</sys:String>
+    <sys:String x:Key="Source.Registry">Windows registry</sys:String>
+    <sys:String x:Key="Source.CitizenFxIni">FiveM konfiguráció (CitizenFX.ini)</sys:String>
+    <sys:String x:Key="Source.Steam">Steam</sys:String>
+    <sys:String x:Key="Source.EpicGames">Epic Games</sys:String>
+    <sys:String x:Key="Source.RockstarLauncher">Rockstar Games Launcher</sys:String>
+    <sys:String x:Key="Source.RunningProcess">Futó FiveM folyamat</sys:String>
+
+    <!-- ===== Profilok ===== -->
+    <sys:String x:Key="Profile.None">Nincs (alapértelmezett)</sys:String>
+    <sys:String x:Key="Profile.Balanced">Kiegyensúlyozott</sys:String>
+    <sys:String x:Key="Profile.Performance">Teljesítmény</sys:String>
+    <sys:String x:Key="Profile.Quality">Minőség</sys:String>
+
+    <!-- ===== Dashboard ===== -->
+    <sys:String x:Key="Dashboard.Subtitle">A számítógép és a telepített játékok áttekintése — valós, a gépről kiolvasott adatokkal.</sys:String>
+    <sys:String x:Key="Dashboard.LastScan">Utolsó felmérés: {0}</sys:String>
+    <sys:String x:Key="Dashboard.Games">JÁTÉKOK</sys:String>
+    <sys:String x:Key="Dashboard.System">RENDSZER</sys:String>
+    <sys:String x:Key="Dashboard.QuickActions">GYORSMŰVELETEK</sys:String>
+    <sys:String x:Key="Dashboard.FiveMDesc">CitizenFX multiplayer kliens</sys:String>
+    <sys:String x:Key="Dashboard.GtaDesc">Alapjáték</sys:String>
+    <sys:String x:Key="Dashboard.Cpu">Processzor</sys:String>
+    <sys:String x:Key="Dashboard.Gpu">Videokártya</sys:String>
+    <sys:String x:Key="Dashboard.Ram">Memória (RAM)</sys:String>
+    <sys:String x:Key="Dashboard.RamDetails">Telepített fizikai memória</sys:String>
+    <sys:String x:Key="Dashboard.Windows">Operációs rendszer</sys:String>
+    <sys:String x:Key="Dashboard.Profile">Optimalizálási profil</sys:String>
+    <sys:String x:Key="Dashboard.ProfileDetails">Jóváhagyás nélkül semmi nem változik</sys:String>
+    <sys:String x:Key="Dashboard.CpuDetails">{0} mag · {1} szál · {2} MHz</sys:String>
+    <sys:String x:Key="Dashboard.Vram">VRAM: {0}</sys:String>
+    <sys:String x:Key="Dashboard.Driver">Driver: {0}</sys:String>
+    <sys:String x:Key="Dashboard.OsDetails">Verzió {0} · Build {1} · {2}</sys:String>
+
+    <sys:String x:Key="Action.Scan">Rendszer felmérése</sys:String>
+    <sys:String x:Key="Action.Scan.Desc">Hardver és útvonalak újraolvasása</sys:String>
+    <sys:String x:Key="Action.OpenFiveM">FiveM mappa</sys:String>
+    <sys:String x:Key="Action.OpenGta">GTA V mappa</sys:String>
+    <sys:String x:Key="Action.OpenFolder.Desc">Megnyitás az Intézőben</sys:String>
+    <sys:String x:Key="Action.Backup">Biztonsági mentés</sys:String>
+    <sys:String x:Key="Action.Backup.Desc">Konfigurációs fájlok mentése</sys:String>
+
+    <!-- ===== Teljesítményfigyelő ===== -->
+    <sys:String x:Key="Perf.Subtitle">Valós idejű rendszerterhelés, dokumentált Windows API-k alapján.</sys:String>
+    <sys:String x:Key="Perf.Live">ÉLŐ ADATOK</sys:String>
+    <sys:String x:Key="Perf.Cpu">Processzor terhelés</sys:String>
+    <sys:String x:Key="Perf.Ram">Memóriahasználat</sys:String>
+    <sys:String x:Key="Perf.RamDetails">{0} / {1}</sys:String>
+    <sys:String x:Key="Perf.FiveMProcess">FiveM folyamat</sys:String>
+    <sys:String x:Key="Perf.Note">Csak a folyamatnevek alapján: a program nem fér hozzá a játék memóriájához.</sys:String>
+    <sys:String x:Key="Perf.Feature1">FPS és frametime mérés nem invazív forrásból (ETW / PresentMon)</sys:String>
+    <sys:String x:Key="Perf.Feature2">GPU terhelés, hőmérséklet és VRAM használat</sys:String>
+    <sys:String x:Key="Perf.Feature3">Előzmény grafikonok, munkamenet-összesítő és exportálás</sys:String>
+
+    <!-- ===== Grafikai hangoló ===== -->
+    <sys:String x:Key="Graphics.Subtitle">A GTA V / FiveM grafikai beállításainak áttekintése és hangolása.</sys:String>
+    <sys:String x:Key="Graphics.Feature1">A settings.xml beolvasása és érthető megjelenítése</sys:String>
+    <sys:String x:Key="Graphics.Feature2">Hardverhez igazított minőségi javaslatok</sys:String>
+    <sys:String x:Key="Graphics.Feature3">Változások előnézete mentés előtt</sys:String>
+    <sys:String x:Key="Graphics.Feature4">Automatikus backup és egy kattintásos visszaállítás</sys:String>
+
+    <!-- ===== FPS optimalizáló ===== -->
+    <sys:String x:Key="Fps.Subtitle">FPS-központú javaslatok a felismert hardver alapján.</sys:String>
+    <sys:String x:Key="Fps.Feature1">Hardver alapú optimalizálási profilok (Kiegyensúlyozott / Teljesítmény / Minőség)</sys:String>
+    <sys:String x:Key="Fps.Feature2">Windows játékmód és energiaséma ellenőrzése (csak javaslat)</sys:String>
+    <sys:String x:Key="Fps.Feature3">Profil alkalmazása kizárólag jóváhagyás után</sys:String>
+    <sys:String x:Key="Fps.Feature4">Előtte-utána összehasonlítás és visszaállítás</sys:String>
+
+    <!-- ===== Gyorsítótár-kezelő ===== -->
+    <sys:String x:Key="Cache.Subtitle">A FiveM gyorsítótár- és naplómappáinak elemzése.</sys:String>
+    <sys:String x:Key="Cache.ReadOnly">Ez a nézet csak olvas — semmit nem töröl.</sys:String>
+    <sys:String x:Key="Cache.Locations">Gyorsítótár helyek</sys:String>
+    <sys:String x:Key="Cache.Analyze">Elemzés</sys:String>
+    <sys:String x:Key="Cache.Total">Összesen: {0}</sys:String>
+    <sys:String x:Key="Cache.Missing">Nem létezik</sys:String>
+    <sys:String x:Key="Cache.NoFiveM">A FiveM nem található, így a gyorsítótár nem elemezhető. Add meg az útvonalat a Beállításokban.</sys:String>
+    <sys:String x:Key="Cache.Loc.Cache">Játék gyorsítótár</sys:String>
+    <sys:String x:Key="Cache.Loc.ServerCache">Szerver gyorsítótár</sys:String>
+    <sys:String x:Key="Cache.Loc.ServerCachePriv">Privát szerver gyorsítótár</sys:String>
+    <sys:String x:Key="Cache.Loc.NuiStorage">NUI tárhely</sys:String>
+    <sys:String x:Key="Cache.Loc.Crashes">Összeomlási jelentések</sys:String>
+    <sys:String x:Key="Cache.Loc.Logs">FiveM naplók</sys:String>
+    <sys:String x:Key="Cache.Feature1">Kiválasztott gyorsítótár mappák biztonságos törlése megerősítéssel</sys:String>
+    <sys:String x:Key="Cache.Feature2">Méretkorlát figyelmeztetés</sys:String>
+    <sys:String x:Key="Cache.Feature3">Törlés előtti összesítő (mi kerül törlésre, mennyi hely szabadul fel)</sys:String>
+
+    <!-- ===== Konfiguráció-kezelő ===== -->
+    <sys:String x:Key="Config.Subtitle">Konfigurációs fájlok, biztonsági mentések és visszaállítás.</sys:String>
+    <sys:String x:Key="Config.Backups">Biztonsági mentések</sys:String>
+    <sys:String x:Key="Config.CreateBackup">Új mentés</sys:String>
+    <sys:String x:Key="Config.Restore">Visszaállítás</sys:String>
+    <sys:String x:Key="Config.NoBackups">Még nincs biztonsági mentés.</sys:String>
+    <sys:String x:Key="Config.FilesCount">{0} fájl</sys:String>
+    <sys:String x:Key="Config.RestoreNote">Visszaállítás előtt a jelenlegi fájlokról mindig automatikus mentés készül.</sys:String>
+    <sys:String x:Key="Config.RestoreConfirmTitle">Visszaállítás megerősítése</sys:String>
+    <sys:String x:Key="Config.RestoreConfirmMessage">A(z) {0} időpontú mentés {1} fájlja felülírja a jelenlegi fájlokat. Előtte automatikusan biztonsági mentés készül a jelenlegi állapotról. Folytatod?</sys:String>
+    <sys:String x:Key="Config.Files">Felismert konfigurációs fájlok</sys:String>
+    <sys:String x:Key="Config.FilesDesc">Ezek a fájlok kerülnek be a biztonsági mentésbe.</sys:String>
+    <sys:String x:Key="Config.NoFiles">Nem található konfigurációs fájl.</sys:String>
+    <sys:String x:Key="Config.Feature1">Konfigurációs fájlok szerkesztése szerkezeti ellenőrzéssel</sys:String>
+    <sys:String x:Key="Config.Feature2">Mentések összehasonlítása (diff nézet)</sys:String>
+    <sys:String x:Key="Config.Feature3">Profilok importálása és exportálása</sys:String>
+    <sys:String x:Key="Backup.Kind.Manual">Kézi</sys:String>
+    <sys:String x:Key="Backup.Kind.PreRestore">Visszaállítás előtti</sys:String>
+
+    <!-- ===== Vizuális hangoló ===== -->
+    <sys:String x:Key="Visual.Subtitle">Vizuális beállítások és preset-ek kezelése.</sys:String>
+    <sys:String x:Key="Visual.Feature1">Telepített vizuális modok és preset-ek áttekintése</sys:String>
+    <sys:String x:Key="Visual.Feature2">Preset-ek váltása automatikus backup-pal</sys:String>
+    <sys:String x:Key="Visual.Feature3">Kompatibilitási figyelmeztetések (szerverszabályok)</sys:String>
+    <sys:String x:Key="Visual.Feature4">Kép előtte-utána összehasonlítás</sys:String>
+
+    <!-- ===== Beállítások ===== -->
+    <sys:String x:Key="Settings.Subtitle">Az alkalmazás beállításai. A változások csak mentés után lépnek életbe.</sys:String>
+    <sys:String x:Key="Settings.Unsaved">Nem mentett változások</sys:String>
+    <sys:String x:Key="Settings.Language">Nyelv</sys:String>
+    <sys:String x:Key="Settings.LanguageDesc">A felület nyelve.</sys:String>
+    <sys:String x:Key="Settings.Paths">Játék útvonalak</sys:String>
+    <sys:String x:Key="Settings.PathsDesc">Üresen hagyva az automatikus felismerés érvényes. Kézi útvonal csak érvényes mappával menthető.</sys:String>
+    <sys:String x:Key="Settings.FiveMPath">FiveM telepítési mappa (FiveM.exe / FiveM.app)</sys:String>
+    <sys:String x:Key="Settings.GtaPath">GTA V telepítési mappa (GTA5.exe)</sys:String>
+    <sys:String x:Key="Settings.UseAutoDetect">Kézi útvonal törlése (automatikus felismerés)</sys:String>
+    <sys:String x:Key="Settings.Detected">Jelenleg használt: {0} ({1})</sys:String>
+    <sys:String x:Key="Settings.NotDetected">Automatikusan nem található.</sys:String>
+    <sys:String x:Key="Settings.ScanOnStartup">Rendszerfelmérés indításkor</sys:String>
+    <sys:String x:Key="Settings.ScanOnStartupDesc">Hardver és játékútvonalak felismerése a program indulásakor.</sys:String>
+    <sys:String x:Key="Settings.Data">Adatok és naplók</sys:String>
+    <sys:String x:Key="Settings.DataDesc">A beállítások, mentések és naplók csak a saját felhasználói profilodban tárolódnak.</sys:String>
+    <sys:String x:Key="Settings.LogFolder">Naplók</sys:String>
+    <sys:String x:Key="Settings.DataFolder">Beállítások és mentések</sys:String>
+    <sys:String x:Key="Settings.About">Névjegy</sys:String>
+    <sys:String x:Key="Settings.AboutText">FalcoN Toolkit {0} — FiveM kliens eszköztár. Nem módosítja a játék memóriáját, nem használ DLL injectiont, nem kerüli meg az anti-cheat rendszereket, és nem kér rendszergazdai jogot.</sys:String>
+
+    <sys:String x:Key="Dialog.SelectFiveMFolder">Válaszd ki a FiveM telepítési mappáját</sys:String>
+    <sys:String x:Key="Dialog.SelectGtaFolder">Válaszd ki a GTA V telepítési mappáját</sys:String>
+</ResourceDictionary>

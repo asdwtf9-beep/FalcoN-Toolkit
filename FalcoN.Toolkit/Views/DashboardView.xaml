@@ -1,0 +1,294 @@
+<UserControl x:Class="FalcoN.Toolkit.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:FalcoN.Toolkit.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:DashboardViewModel, IsDesignTimeCreatable=False}"
+             d:DesignWidth="1000" d:DesignHeight="800">
+
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <StackPanel MaxWidth="1320">
+
+            <!-- Fejléc -->
+            <Grid Margin="0,0,0,22">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource Text.SecondaryWrap}" Text="{DynamicResource Dashboard.Subtitle}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <ContentControl Style="{StaticResource Spinner}" FontSize="12" Foreground="{StaticResource Brush.Accent}" Margin="0,0,8,0"
+                                        Visibility="{Binding IsScanning, Converter={StaticResource BoolToVisibility}}" />
+                        <TextBlock Style="{StaticResource Text.Muted}" Text="{Binding LastScanText}" />
+                    </StackPanel>
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource Button.Primary}" Command="{Binding ScanCommand}" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="{StaticResource Font.Icons}" Text="&#xE72C;" FontSize="13" VerticalAlignment="Center" />
+                        <TextBlock Margin="8,0,0,0" Text="{DynamicResource Action.Scan}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- ================= Játékok ================= -->
+            <TextBlock Style="{StaticResource Text.Section}" Text="{DynamicResource Dashboard.Games}" />
+            <UniformGrid Margin="-6,0,-6,18"
+                         Columns="{Binding ActualWidth, RelativeSource={RelativeSource Self}, Converter={StaticResource WidthToColumns}, ConverterParameter=440}">
+
+                <!-- FiveM -->
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource IconTile.Accent}" Width="40" Height="40">
+                                <TextBlock Style="{StaticResource Text.Icon}" Text="&#xE7FC;" Foreground="{StaticResource Brush.Accent}" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource Text.Value}" Text="FiveM" />
+                                <TextBlock Style="{StaticResource Text.Muted}" Text="{DynamicResource Dashboard.FiveMDesc}" />
+                            </StackPanel>
+                            <Border Grid.Column="2" Style="{StaticResource Badge.Status}" Tag="{Binding FiveMInstalled}">
+                                <TextBlock Text="{Binding FiveMStatusText}" />
+                            </Border>
+                        </Grid>
+                        <Border Grid.Row="1" Style="{StaticResource Card.Inner}" Margin="0,16,0,0">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Text.Muted}" FontSize="11" Text="{DynamicResource Common.Path}" />
+                                <TextBlock Style="{StaticResource Text.Path}" Margin="0,3,0,0" Text="{Binding FiveMPath}" />
+                            </StackPanel>
+                        </Border>
+                        <Grid Grid.Row="2" Margin="0,12,0,0">
+                            <TextBlock Style="{StaticResource Text.Muted}" VerticalAlignment="Center" Margin="0,0,140,0">
+                                <Run Text="{DynamicResource Common.Source}" /><Run Text=": " /><Run Text="{Binding FiveMSourceText, Mode=OneWay}" Foreground="{StaticResource Brush.TextSecondary}" />
+                            </TextBlock>
+                            <Button Style="{StaticResource Button.Secondary}" Height="30" Padding="12,0" HorizontalAlignment="Right"
+                                    Command="{Binding OpenFiveMFolderCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock FontFamily="{StaticResource Font.Icons}" Text="&#xE8B7;" FontSize="12" VerticalAlignment="Center" />
+                                    <TextBlock Margin="7,0,0,0" Text="{DynamicResource Common.OpenFolder}" FontSize="12" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- GTA V -->
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource IconTile}" Width="40" Height="40">
+                                <TextBlock Style="{StaticResource Text.Icon}" Text="&#xE7FC;" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource Text.Value}" Text="Grand Theft Auto V" />
+                                <TextBlock Style="{StaticResource Text.Muted}" Text="{DynamicResource Dashboard.GtaDesc}" />
+                            </StackPanel>
+                            <Border Grid.Column="2" Style="{StaticResource Badge.Status}" Tag="{Binding GtaInstalled}">
+                                <TextBlock Text="{Binding GtaStatusText}" />
+                            </Border>
+                        </Grid>
+                        <Border Grid.Row="1" Style="{StaticResource Card.Inner}" Margin="0,16,0,0">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Text.Muted}" FontSize="11" Text="{DynamicResource Common.Path}" />
+                                <TextBlock Style="{StaticResource Text.Path}" Margin="0,3,0,0" Text="{Binding GtaPath}" />
+                            </StackPanel>
+                        </Border>
+                        <Grid Grid.Row="2" Margin="0,12,0,0">
+                            <TextBlock Style="{StaticResource Text.Muted}" VerticalAlignment="Center" Margin="0,0,140,0">
+                                <Run Text="{DynamicResource Common.Source}" /><Run Text=": " /><Run Text="{Binding GtaSourceText, Mode=OneWay}" Foreground="{StaticResource Brush.TextSecondary}" />
+                            </TextBlock>
+                            <Button Style="{StaticResource Button.Secondary}" Height="30" Padding="12,0" HorizontalAlignment="Right"
+                                    Command="{Binding OpenGtaFolderCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock FontFamily="{StaticResource Font.Icons}" Text="&#xE8B7;" FontSize="12" VerticalAlignment="Center" />
+                                    <TextBlock Margin="7,0,0,0" Text="{DynamicResource Common.OpenFolder}" FontSize="12" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </UniformGrid>
+
+            <!-- ================= Rendszer ================= -->
+            <TextBlock Style="{StaticResource Text.Section}" Text="{DynamicResource Dashboard.System}" />
+            <UniformGrid Margin="-6,0,-6,18"
+                         Columns="{Binding ActualWidth, RelativeSource={RelativeSource Self}, Converter={StaticResource WidthToColumns}, ConverterParameter=300}">
+
+                <!-- CPU -->
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource IconTile}" Width="30" Height="30" CornerRadius="8">
+                                <TextBlock Style="{StaticResource Text.Icon}" FontSize="14" Text="&#xE950;" />
+                            </Border>
+                            <TextBlock Style="{StaticResource Text.CardTitle}" Margin="10,0,0,0" VerticalAlignment="Center" Text="{DynamicResource Dashboard.Cpu}" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Text.Value}" Margin="0,14,0,0" Text="{Binding CpuName}" ToolTip="{Binding CpuName}" />
+                        <TextBlock Style="{StaticResource Text.Muted}" Margin="0,4,0,0" Text="{Binding CpuDetails}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- GPU -->
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource IconTile}" Width="30" Height="30" CornerRadius="8">
+                                <TextBlock Style="{StaticResource Text.Icon}" FontSize="14" Text="&#xE7F4;" />
+                            </Border>
+                            <TextBlock Style="{StaticResource Text.CardTitle}" Margin="10,0,0,0" VerticalAlignment="Center" Text="{DynamicResource Dashboard.Gpu}" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Text.Value}" Margin="0,14,0,0" Text="{Binding GpuPlaceholder}"
+                                   Visibility="{Binding HasGpus, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}" />
+                        <ItemsControl ItemsSource="{Binding Gpus}" Margin="0,10,0,0"
+                                      Visibility="{Binding HasGpus, Converter={StaticResource BoolToVisibility}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:GpuDisplay}">
+                                    <StackPanel Margin="0,4,0,2">
+                                        <TextBlock Style="{StaticResource Text.Value}" Text="{Binding Name}" ToolTip="{Binding Name}" />
+                                        <TextBlock Style="{StaticResource Text.Muted}" Margin="0,4,0,0">
+                                            <Run Text="{Binding MemoryText, Mode=OneWay}" /><Run Text="   " /><Run Text="{Binding DriverText, Mode=OneWay}" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- RAM -->
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource IconTile}" Width="30" Height="30" CornerRadius="8">
+                                <TextBlock Style="{StaticResource Text.Icon}" FontSize="14" Text="&#xE7B8;" />
+                            </Border>
+                            <TextBlock Style="{StaticResource Text.CardTitle}" Margin="10,0,0,0" VerticalAlignment="Center" Text="{DynamicResource Dashboard.Ram}" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Text.Value}" Margin="0,14,0,0" Text="{Binding RamText}" />
+                        <TextBlock Style="{StaticResource Text.Muted}" Margin="0,4,0,0" Text="{DynamicResource Dashboard.RamDetails}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Windows -->
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource IconTile}" Width="30" Height="30" CornerRadius="8">
+                                <TextBlock Style="{StaticResource Text.Icon}" FontSize="14" Text="&#xE770;" />
+                            </Border>
+                            <TextBlock Style="{StaticResource Text.CardTitle}" Margin="10,0,0,0" VerticalAlignment="Center" Text="{DynamicResource Dashboard.Windows}" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Text.Value}" Margin="0,14,0,0" Text="{Binding OsName}" ToolTip="{Binding OsName}" />
+                        <TextBlock Style="{StaticResource Text.Muted}" Margin="0,4,0,0" Text="{Binding OsDetails}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Profil -->
+                <Border Style="{StaticResource Card}" Margin="6">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource IconTile}" Width="30" Height="30" CornerRadius="8">
+                                <TextBlock Style="{StaticResource Text.Icon}" FontSize="14" Text="&#xE945;" />
+                            </Border>
+                            <TextBlock Style="{StaticResource Text.CardTitle}" Margin="10,0,0,0" VerticalAlignment="Center" Text="{DynamicResource Dashboard.Profile}" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Text.Value}" Margin="0,14,0,0" Text="{Binding ProfileText}" ToolTip="{Binding ProfileText}" />
+                        <TextBlock Style="{StaticResource Text.Muted}" Margin="0,4,0,0" Text="{DynamicResource Dashboard.ProfileDetails}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- ================= Gyorsműveletek ================= -->
+            <TextBlock Style="{StaticResource Text.Section}" Text="{DynamicResource Dashboard.QuickActions}" />
+            <UniformGrid Margin="-6,0,-6,0"
+                         Columns="{Binding ActualWidth, RelativeSource={RelativeSource Self}, Converter={StaticResource WidthToColumns}, ConverterParameter=250}">
+
+                <Button Style="{StaticResource Button.Tile}" Margin="6" Command="{Binding ScanCommand}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource IconTile.Accent}">
+                            <TextBlock Style="{StaticResource Text.Icon}" Text="&#xE72C;" Foreground="{StaticResource Brush.Accent}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Action.Scan}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{DynamicResource Action.Scan.Desc}" FontSize="12" Foreground="{StaticResource Brush.TextMuted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </Button>
+
+                <Button Style="{StaticResource Button.Tile}" Margin="6" Command="{Binding OpenFiveMFolderCommand}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource IconTile.Accent}">
+                            <TextBlock Style="{StaticResource Text.Icon}" Text="&#xE8B7;" Foreground="{StaticResource Brush.Accent}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Action.OpenFiveM}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{DynamicResource Action.OpenFolder.Desc}" FontSize="12" Foreground="{StaticResource Brush.TextMuted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </Button>
+
+                <Button Style="{StaticResource Button.Tile}" Margin="6" Command="{Binding OpenGtaFolderCommand}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource IconTile.Accent}">
+                            <TextBlock Style="{StaticResource Text.Icon}" Text="&#xE8B7;" Foreground="{StaticResource Brush.Accent}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Action.OpenGta}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{DynamicResource Action.OpenFolder.Desc}" FontSize="12" Foreground="{StaticResource Brush.TextMuted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </Button>
+
+                <Button Style="{StaticResource Button.Tile}" Margin="6" Command="{Binding CreateBackupCommand}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource IconTile.Accent}">
+                            <TextBlock Style="{StaticResource Text.Icon}" Text="&#xE74E;" Foreground="{StaticResource Brush.Accent}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Action.Backup}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{DynamicResource Action.Backup.Desc}" FontSize="12" Foreground="{StaticResource Brush.TextMuted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </Button>
+            </UniformGrid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

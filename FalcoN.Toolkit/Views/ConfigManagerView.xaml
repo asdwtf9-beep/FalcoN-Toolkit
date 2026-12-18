@@ -1,0 +1,121 @@
+<UserControl x:Class="FalcoN.Toolkit.Views.ConfigManagerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:FalcoN.Toolkit.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:ConfigManagerViewModel, IsDesignTimeCreatable=False}"
+             d:DesignWidth="1000" d:DesignHeight="800">
+
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <StackPanel MaxWidth="1320">
+            <TextBlock Style="{StaticResource Text.SecondaryWrap}" Margin="0,0,0,22" Text="{DynamicResource Config.Subtitle}" />
+
+            <!-- ================= Biztonsági mentések ================= -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                <StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource Text.Title}" Text="{DynamicResource Config.Backups}" />
+                            <TextBlock Style="{StaticResource Text.Path}" Margin="0,3,0,0" Text="{Binding BackupRoot}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Style="{StaticResource Button.Icon}" Content="&#xE72C;" Command="{Binding RefreshCommand}"
+                                    ToolTip="{DynamicResource Common.Refresh}" Margin="0,0,4,0" />
+                            <Button Style="{StaticResource Button.Icon}" Content="&#xE8B7;" Command="{Binding OpenBackupFolderCommand}"
+                                    ToolTip="{DynamicResource Common.OpenFolder}" Margin="0,0,10,0" />
+                            <Button Style="{StaticResource Button.Secondary}" Command="{Binding RestoreCommand}" Margin="0,0,8,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock FontFamily="{StaticResource Font.Icons}" Text="&#xE777;" FontSize="12" VerticalAlignment="Center" />
+                                    <TextBlock Margin="8,0,0,0" Text="{DynamicResource Config.Restore}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource Button.Primary}" Command="{Binding CreateBackupCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock FontFamily="{StaticResource Font.Icons}" Text="&#xE74E;" FontSize="12" VerticalAlignment="Center" />
+                                    <TextBlock Margin="8,0,0,0" Text="{DynamicResource Config.CreateBackup}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Style="{StaticResource Text.Muted}" Margin="2,4,0,4" Text="{DynamicResource Config.NoBackups}"
+                               Visibility="{Binding HasBackups, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}" />
+
+                    <ListBox Style="{StaticResource ListBox.Plain}" ItemContainerStyle="{StaticResource ListBoxItem.Card}"
+                             ItemsSource="{Binding Backups}" SelectedItem="{Binding SelectedBackup, Mode=TwoWay}" MaxHeight="340"
+                             Visibility="{Binding HasBackups, Converter={StaticResource BoolToVisibility}}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:BackupDisplay}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock FontFamily="{StaticResource Font.Icons}" Text="&#xE81C;" FontSize="15" Foreground="{StaticResource Brush.TextSecondary}" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                                        <TextBlock FontWeight="SemiBold" Text="{Binding DateText}" />
+                                        <TextBlock Style="{StaticResource Text.Muted}" Margin="0,2,0,0" Text="{Binding DetailsText}" />
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Style="{StaticResource Badge}">
+                                        <TextBlock Text="{Binding KindText}" />
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <StackPanel Orientation="Horizontal" Margin="2,10,0,0">
+                        <TextBlock FontFamily="{StaticResource Font.Icons}" Text="&#xEA18;" FontSize="12" Foreground="{StaticResource Brush.Success}" VerticalAlignment="Center" />
+                        <TextBlock Style="{StaticResource Text.Muted}" Margin="8,0,0,0" TextWrapping="Wrap" TextTrimming="None" Text="{DynamicResource Config.RestoreNote}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ================= Konfigurációs fájlok ================= -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Text.Title}" Text="{DynamicResource Config.Files}" />
+                    <TextBlock Style="{StaticResource Text.Muted}" Margin="0,3,0,14" Text="{DynamicResource Config.FilesDesc}" />
+                    <TextBlock Style="{StaticResource Text.Muted}" Text="{DynamicResource Config.NoFiles}"
+                               Visibility="{Binding HasConfigFiles, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}" />
+                    <ItemsControl ItemsSource="{Binding ConfigFiles}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ConfigFileDisplay}">
+                                <Border Style="{StaticResource Card.Inner}" Margin="0,0,0,6">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock FontFamily="{StaticResource Font.Icons}" Text="&#xE8A5;" FontSize="14" Foreground="{StaticResource Brush.TextSecondary}" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                                            <TextBlock FontWeight="SemiBold" Text="{Binding Name}" />
+                                            <TextBlock Style="{StaticResource Text.Path}" Margin="0,2,0,0" Text="{Binding Path}" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="2" Style="{StaticResource Text.Muted}" VerticalAlignment="Center" Text="{Binding Details}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <ContentControl Style="{StaticResource UnderDevelopmentCard}">
+                <StackPanel>
+                    <ContentControl Style="{StaticResource FeatureItem}" Content="{DynamicResource Config.Feature1}" />
+                    <ContentControl Style="{StaticResource FeatureItem}" Content="{DynamicResource Config.Feature2}" />
+                    <ContentControl Style="{StaticResource FeatureItem}" Content="{DynamicResource Config.Feature3}" />
+                </StackPanel>
+            </ContentControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
